@@ -1,0 +1,1337 @@
+{
+  "version": "1.0.0",
+  "random_state": 42,
+  "fast_mode": false,
+  "data_quality": {
+    "rows": 30000,
+    "columns": 25,
+    "missing_values": 0,
+    "duplicate_client_ids": 0,
+    "duplicate_feature_rows": 35,
+    "undocumented_education_codes": 345,
+    "undocumented_marriage_codes": 54,
+    "negative_bill_amounts": 1930,
+    "default_rate": 0.2212,
+    "rows_after_cleaning": 29965
+  },
+  "split_sizes": {
+    "train": 17979,
+    "validation": 5993,
+    "test": 5993
+  },
+  "hypothesis_tests": [
+    {
+      "test": "chi-square",
+      "variable": "education",
+      "chi2": 160.46034641045537,
+      "dof": 3,
+      "p_value": 1.4580892708563812e-34,
+      "cramers_v": 0.07317735733758937
+    },
+    {
+      "test": "chi-square",
+      "variable": "marriage",
+      "chi2": 27.488740355021207,
+      "dof": 2,
+      "p_value": 1.073731946266748e-06,
+      "cramers_v": 0.03028797781905888
+    },
+    {
+      "test": "chi-square",
+      "variable": "age_band",
+      "chi2": 45.811907566966916,
+      "dof": 4,
+      "p_value": 2.695111546460549e-09,
+      "cramers_v": 0.039100476220625374
+    },
+    {
+      "test": "two-proportion z",
+      "variable": "sex_label",
+      "group_a": "Male",
+      "group_b": "Female",
+      "rate_a": 0.2416203469765875,
+      "rate_b": 0.20789342767121774,
+      "diff": 0.03372691930536975,
+      "z": 6.8794379345312215,
+      "p_value": 6.008917036223772e-12,
+      "diff_ci95": [
+        0.02401857494714895,
+        0.04343526366359055
+      ]
+    },
+    {
+      "test": "mann-whitney",
+      "variable": "limit_bal",
+      "u": 59106682.5,
+      "p_value": 6.146108234810493e-190,
+      "rank_biserial": -0.23590871498836052,
+      "median_default": 90000.0,
+      "median_non_default": 150000.0
+    },
+    {
+      "test": "mann-whitney",
+      "variable": "utilization_avg",
+      "u": 87240145.0,
+      "p_value": 6.035752012548661e-57,
+      "rank_biserial": 0.12778169367992787,
+      "median_default": 0.4629772222222222,
+      "median_non_default": 0.24293541666666665
+    },
+    {
+      "test": "mann-whitney",
+      "variable": "payment_ratio_avg",
+      "u": 59829325.5,
+      "p_value": 5.814934056306918e-175,
+      "rank_biserial": -0.22656687418254873,
+      "median_default": 0.0564875418548822,
+      "median_non_default": 0.12396505572938295
+    }
+  ],
+  "spearman_correlations": [
+    {
+      "feature": "months_delayed",
+      "spearman_rho": 0.3879155749341757,
+      "p_value": 0.0
+    },
+    {
+      "feature": "max_delay",
+      "spearman_rho": 0.37294788793706024,
+      "p_value": 0.0
+    },
+    {
+      "feature": "pay_status_sep",
+      "spearman_rho": 0.2922890288960366,
+      "p_value": 0.0
+    },
+    {
+      "feature": "zero_payment_months",
+      "spearman_rho": 0.1979702432191345,
+      "p_value": 1.720277334364937e-262
+    },
+    {
+      "feature": "limit_bal",
+      "spearman_rho": -0.16982082056735717,
+      "p_value": 1.086521912006786e-192
+    },
+    {
+      "feature": "payment_ratio_avg",
+      "spearman_rho": -0.1629117009557622,
+      "p_value": 2.7381234340922866e-177
+    },
+    {
+      "feature": "utilization_avg",
+      "spearman_rho": 0.09187142152771892,
+      "p_value": 3.5441159730105054e-57
+    },
+    {
+      "feature": "bill_trend",
+      "spearman_rho": -0.07814306410716788,
+      "p_value": 8.249945102684341e-42
+    },
+    {
+      "feature": "utilization_latest",
+      "spearman_rho": 0.07287768459299958,
+      "p_value": 1.4120908242596173e-36
+    },
+    {
+      "feature": "age",
+      "spearman_rho": 0.004825874560429935,
+      "p_value": 0.40352164281972513
+    }
+  ],
+  "group_default_rates": {
+    "education_label": [
+      {
+        "education_label": "Graduate school",
+        "clients": 10563,
+        "defaults": 2032,
+        "default_rate": 0.19236959197197767,
+        "ci_low": 0.18496509725420524,
+        "ci_high": 0.1999977661997146
+      },
+      {
+        "education_label": "High school",
+        "clients": 4915,
+        "defaults": 1237,
+        "default_rate": 0.25167853509664295,
+        "ci_low": 0.23974284873908513,
+        "ci_high": 0.26400209803862784
+      },
+      {
+        "education_label": "Other",
+        "clients": 468,
+        "defaults": 33,
+        "default_rate": 0.07051282051282051,
+        "ci_low": 0.050646330090839756,
+        "ci_high": 0.0973728356630912
+      },
+      {
+        "education_label": "University",
+        "clients": 14019,
+        "defaults": 3328,
+        "default_rate": 0.23739211070689778,
+        "ci_low": 0.23042126673121036,
+        "ci_high": 0.24450683913857282
+      }
+    ],
+    "age_band": [
+      {
+        "age_band": "21-29",
+        "clients": 9603,
+        "defaults": 2196,
+        "default_rate": 0.22867853795688847,
+        "ci_low": 0.2203879411492227,
+        "ci_high": 0.23718612773102202
+      },
+      {
+        "age_band": "30-39",
+        "clients": 11226,
+        "defaults": 2275,
+        "default_rate": 0.20265455193301266,
+        "ci_low": 0.19532075052199205,
+        "ci_high": 0.21019179027822726
+      },
+      {
+        "age_band": "40-49",
+        "clients": 6456,
+        "defaults": 1481,
+        "default_rate": 0.22939900867410162,
+        "ci_low": 0.2193055578066109,
+        "ci_high": 0.2398143066804688
+      },
+      {
+        "age_band": "50-59",
+        "clients": 2341,
+        "defaults": 582,
+        "default_rate": 0.24861170439982913,
+        "ci_low": 0.231524582828172,
+        "ci_high": 0.2665225347255254
+      },
+      {
+        "age_band": "60+",
+        "clients": 339,
+        "defaults": 96,
+        "default_rate": 0.2831858407079646,
+        "ci_low": 0.23786113233416664,
+        "ci_high": 0.3333694301179979
+      }
+    ],
+    "sex_label": [
+      {
+        "sex_label": "Female",
+        "clients": 18091,
+        "defaults": 3761,
+        "default_rate": 0.20789342767121774,
+        "ci_low": 0.2020423493572989,
+        "ci_high": 0.21386853653849144
+      },
+      {
+        "sex_label": "Male",
+        "clients": 11874,
+        "defaults": 2869,
+        "default_rate": 0.2416203469765875,
+        "ci_low": 0.2340051146237475,
+        "ci_high": 0.24940271260304425
+      }
+    ]
+  },
+  "sql_results": {
+    "portfolio_kpis": [
+      {
+        "clients": 29965,
+        "defaults": 6630,
+        "default_rate": 0.2213,
+        "total_limit": 5017399680.0,
+        "limit_at_risk_share": 0.1718
+      }
+    ],
+    "default_by_repayment_status": [
+      {
+        "pay_status": -2,
+        "clients": 2750,
+        "default_rate": 0.1324
+      },
+      {
+        "pay_status": -1,
+        "clients": 5682,
+        "default_rate": 0.1679
+      },
+      {
+        "pay_status": 0,
+        "clients": 14737,
+        "default_rate": 0.1281
+      },
+      {
+        "pay_status": 1,
+        "clients": 3667,
+        "default_rate": 0.3403
+      },
+      {
+        "pay_status": 2,
+        "clients": 2666,
+        "default_rate": 0.6913
+      },
+      {
+        "pay_status": 3,
+        "clients": 322,
+        "default_rate": 0.7578
+      },
+      {
+        "pay_status": 4,
+        "clients": 76,
+        "default_rate": 0.6842
+      },
+      {
+        "pay_status": 5,
+        "clients": 26,
+        "default_rate": 0.5
+      },
+      {
+        "pay_status": 6,
+        "clients": 11,
+        "default_rate": 0.5455
+      },
+      {
+        "pay_status": 7,
+        "clients": 9,
+        "default_rate": 0.7778
+      },
+      {
+        "pay_status": 8,
+        "clients": 19,
+        "default_rate": 0.5789
+      }
+    ],
+    "limit_decile_default": [
+      {
+        "limit_decile": 1,
+        "min_limit": 10000.0,
+        "max_limit": 30000.0,
+        "clients": 2997,
+        "default_rate": 0.3594
+      },
+      {
+        "limit_decile": 2,
+        "min_limit": 30000.0,
+        "max_limit": 50000.0,
+        "clients": 2997,
+        "default_rate": 0.2993
+      },
+      {
+        "limit_decile": 3,
+        "min_limit": 50000.0,
+        "max_limit": 70000.0,
+        "clients": 2997,
+        "default_rate": 0.2809
+      },
+      {
+        "limit_decile": 4,
+        "min_limit": 70000.0,
+        "max_limit": 100000.0,
+        "clients": 2997,
+        "default_rate": 0.2466
+      },
+      {
+        "limit_decile": 5,
+        "min_limit": 100000.0,
+        "max_limit": 140000.0,
+        "clients": 2997,
+        "default_rate": 0.2309
+      },
+      {
+        "limit_decile": 6,
+        "min_limit": 140000.0,
+        "max_limit": 180000.0,
+        "clients": 2996,
+        "default_rate": 0.1832
+      },
+      {
+        "limit_decile": 7,
+        "min_limit": 180000.0,
+        "max_limit": 210000.0,
+        "clients": 2996,
+        "default_rate": 0.1742
+      },
+      {
+        "limit_decile": 8,
+        "min_limit": 210000.0,
+        "max_limit": 270000.0,
+        "clients": 2996,
+        "default_rate": 0.1639
+      },
+      {
+        "limit_decile": 9,
+        "min_limit": 270000.0,
+        "max_limit": 360000.0,
+        "clients": 2996,
+        "default_rate": 0.1485
+      },
+      {
+        "limit_decile": 10,
+        "min_limit": 360000.0,
+        "max_limit": 1000000.0,
+        "clients": 2996,
+        "default_rate": 0.1255
+      }
+    ],
+    "utilization_band_default": [
+      {
+        "utilization_band": "0 or credit",
+        "clients": 2568,
+        "default_rate": 0.2484
+      },
+      {
+        "utilization_band": "<30%",
+        "clients": 12189,
+        "default_rate": 0.1693
+      },
+      {
+        "utilization_band": "30-60%",
+        "clients": 4307,
+        "default_rate": 0.2319
+      },
+      {
+        "utilization_band": "60-90%",
+        "clients": 4851,
+        "default_rate": 0.2758
+      },
+      {
+        "utilization_band": "90%+",
+        "clients": 6050,
+        "default_rate": 0.263
+      }
+    ],
+    "delinquency_history_default": [
+      {
+        "months_delayed": 0,
+        "clients": 19918,
+        "default_rate": 0.1171
+      },
+      {
+        "months_delayed": 1,
+        "clients": 4405,
+        "default_rate": 0.2988
+      },
+      {
+        "months_delayed": 2,
+        "clients": 1899,
+        "default_rate": 0.3876
+      },
+      {
+        "months_delayed": 3,
+        "clients": 1154,
+        "default_rate": 0.5087
+      },
+      {
+        "months_delayed": 4,
+        "clients": 951,
+        "default_rate": 0.5731
+      },
+      {
+        "months_delayed": 5,
+        "clients": 298,
+        "default_rate": 0.5738
+      },
+      {
+        "months_delayed": 6,
+        "clients": 1340,
+        "default_rate": 0.703
+      }
+    ],
+    "roll_rates": [
+      {
+        "month_key": 2,
+        "roll_direction": "cured",
+        "clients": 1047
+      },
+      {
+        "month_key": 2,
+        "roll_direction": "stable",
+        "clients": 27837
+      },
+      {
+        "month_key": 2,
+        "roll_direction": "worsened",
+        "clients": 1081
+      },
+      {
+        "month_key": 3,
+        "roll_direction": "cured",
+        "clients": 827
+      },
+      {
+        "month_key": 3,
+        "roll_direction": "stable",
+        "clients": 27676
+      },
+      {
+        "month_key": 3,
+        "roll_direction": "worsened",
+        "clients": 1462
+      },
+      {
+        "month_key": 4,
+        "roll_direction": "cured",
+        "clients": 1064
+      },
+      {
+        "month_key": 4,
+        "roll_direction": "stable",
+        "clients": 26984
+      },
+      {
+        "month_key": 4,
+        "roll_direction": "worsened",
+        "clients": 1917
+      },
+      {
+        "month_key": 5,
+        "roll_direction": "cured",
+        "clients": 1436
+      },
+      {
+        "month_key": 5,
+        "roll_direction": "stable",
+        "clients": 26598
+      },
+      {
+        "month_key": 5,
+        "roll_direction": "worsened",
+        "clients": 1931
+      },
+      {
+        "month_key": 6,
+        "roll_direction": "cured",
+        "clients": 2369
+      },
+      {
+        "month_key": 6,
+        "roll_direction": "stable",
+        "clients": 24396
+      },
+      {
+        "month_key": 6,
+        "roll_direction": "worsened",
+        "clients": 3200
+      }
+    ],
+    "segment_lift": [
+      {
+        "education_name": "University",
+        "age_band": "60+",
+        "clients": 103,
+        "default_rate": 0.3495,
+        "lift": 1.58
+      },
+      {
+        "education_name": "High school",
+        "age_band": "21-29",
+        "clients": 948,
+        "default_rate": 0.2753,
+        "lift": 1.24
+      },
+      {
+        "education_name": "High school",
+        "age_band": "50-59",
+        "clients": 890,
+        "default_rate": 0.2629,
+        "lift": 1.19
+      },
+      {
+        "education_name": "University",
+        "age_band": "50-59",
+        "clients": 858,
+        "default_rate": 0.2576,
+        "lift": 1.16
+      },
+      {
+        "education_name": "University",
+        "age_band": "21-29",
+        "clients": 4825,
+        "default_rate": 0.2545,
+        "lift": 1.15
+      },
+      {
+        "education_name": "High school",
+        "age_band": "40-49",
+        "clients": 1595,
+        "default_rate": 0.252,
+        "lift": 1.14
+      },
+      {
+        "education_name": "High school",
+        "age_band": "60+",
+        "clients": 140,
+        "default_rate": 0.25,
+        "lift": 1.13
+      },
+      {
+        "education_name": "University",
+        "age_band": "40-49",
+        "clients": 2958,
+        "default_rate": 0.2383,
+        "lift": 1.08
+      },
+      {
+        "education_name": "High school",
+        "age_band": "30-39",
+        "clients": 1342,
+        "default_rate": 0.2273,
+        "lift": 1.03
+      },
+      {
+        "education_name": "Graduate school",
+        "age_band": "50-59",
+        "clients": 552,
+        "default_rate": 0.2228,
+        "lift": 1.01
+      },
+      {
+        "education_name": "University",
+        "age_band": "30-39",
+        "clients": 5275,
+        "default_rate": 0.2157,
+        "lift": 0.97
+      },
+      {
+        "education_name": "Graduate school",
+        "age_band": "40-49",
+        "clients": 1782,
+        "default_rate": 0.202,
+        "lift": 0.91
+      },
+      {
+        "education_name": "Graduate school",
+        "age_band": "21-29",
+        "clients": 3690,
+        "default_rate": 0.1892,
+        "lift": 0.86
+      },
+      {
+        "education_name": "Graduate school",
+        "age_band": "30-39",
+        "clients": 4447,
+        "default_rate": 0.1857,
+        "lift": 0.84
+      },
+      {
+        "education_name": "Other",
+        "age_band": "40-49",
+        "clients": 121,
+        "default_rate": 0.1157,
+        "lift": 0.52
+      },
+      {
+        "education_name": "Other",
+        "age_band": "21-29",
+        "clients": 140,
+        "default_rate": 0.0643,
+        "lift": 0.29
+      },
+      {
+        "education_name": "Other",
+        "age_band": "30-39",
+        "clients": 162,
+        "default_rate": 0.037,
+        "lift": 0.17
+      }
+    ],
+    "high_balance_rank": [
+      {
+        "education_name": "Graduate school",
+        "client_id": 2198,
+        "bill_amt": 964511.0,
+        "default_next_month": 0,
+        "rnk": 1
+      },
+      {
+        "education_name": "Graduate school",
+        "client_id": 6913,
+        "bill_amt": 630458.0,
+        "default_next_month": 0,
+        "rnk": 2
+      },
+      {
+        "education_name": "Graduate school",
+        "client_id": 11558,
+        "bill_amt": 621749.0,
+        "default_next_month": 0,
+        "rnk": 3
+      },
+      {
+        "education_name": "Graduate school",
+        "client_id": 26228,
+        "bill_amt": 608594.0,
+        "default_next_month": 0,
+        "rnk": 4
+      },
+      {
+        "education_name": "Graduate school",
+        "client_id": 10781,
+        "bill_amt": 604019.0,
+        "default_next_month": 0,
+        "rnk": 5
+      },
+      {
+        "education_name": "Graduate school",
+        "client_id": 8230,
+        "bill_amt": 580928.0,
+        "default_next_month": 0,
+        "rnk": 6
+      },
+      {
+        "education_name": "Graduate school",
+        "client_id": 10961,
+        "bill_amt": 569023.0,
+        "default_next_month": 0,
+        "rnk": 7
+      },
+      {
+        "education_name": "Graduate school",
+        "client_id": 10769,
+        "bill_amt": 564757.0,
+        "default_next_month": 1,
+        "rnk": 8
+      },
+      {
+        "education_name": "Graduate school",
+        "client_id": 20893,
+        "bill_amt": 539092.0,
+        "default_next_month": 0,
+        "rnk": 9
+      },
+      {
+        "education_name": "Graduate school",
+        "client_id": 25147,
+        "bill_amt": 518950.0,
+        "default_next_month": 1,
+        "rnk": 10
+      },
+      {
+        "education_name": "High school",
+        "client_id": 27558,
+        "bill_amt": 746814.0,
+        "default_next_month": 0,
+        "rnk": 1
+      },
+      {
+        "education_name": "High school",
+        "client_id": 26548,
+        "bill_amt": 653062.0,
+        "default_next_month": 0,
+        "rnk": 2
+      },
+      {
+        "education_name": "High school",
+        "client_id": 27499,
+        "bill_amt": 613860.0,
+        "default_next_month": 1,
+        "rnk": 3
+      },
+      {
+        "education_name": "High school",
+        "client_id": 11856,
+        "bill_amt": 520453.0,
+        "default_next_month": 0,
+        "rnk": 4
+      },
+      {
+        "education_name": "High school",
+        "client_id": 27264,
+        "bill_amt": 519901.0,
+        "default_next_month": 1,
+        "rnk": 5
+      },
+      {
+        "education_name": "High school",
+        "client_id": 19486,
+        "bill_amt": 506515.0,
+        "default_next_month": 1,
+        "rnk": 6
+      },
+      {
+        "education_name": "High school",
+        "client_id": 11079,
+        "bill_amt": 499024.0,
+        "default_next_month": 1,
+        "rnk": 7
+      },
+      {
+        "education_name": "High school",
+        "client_id": 27468,
+        "bill_amt": 491810.0,
+        "default_next_month": 1,
+        "rnk": 8
+      },
+      {
+        "education_name": "High school",
+        "client_id": 1509,
+        "bill_amt": 482250.0,
+        "default_next_month": 0,
+        "rnk": 9
+      },
+      {
+        "education_name": "High school",
+        "client_id": 3616,
+        "bill_amt": 475934.0,
+        "default_next_month": 0,
+        "rnk": 10
+      },
+      {
+        "education_name": "Other",
+        "client_id": 28143,
+        "bill_amt": 626648.0,
+        "default_next_month": 0,
+        "rnk": 1
+      },
+      {
+        "education_name": "Other",
+        "client_id": 20227,
+        "bill_amt": 455293.0,
+        "default_next_month": 0,
+        "rnk": 2
+      },
+      {
+        "education_name": "Other",
+        "client_id": 21240,
+        "bill_amt": 452600.0,
+        "default_next_month": 1,
+        "rnk": 3
+      },
+      {
+        "education_name": "Other",
+        "client_id": 25124,
+        "bill_amt": 431243.0,
+        "default_next_month": 0,
+        "rnk": 4
+      },
+      {
+        "education_name": "Other",
+        "client_id": 3052,
+        "bill_amt": 407399.0,
+        "default_next_month": 0,
+        "rnk": 5
+      },
+      {
+        "education_name": "Other",
+        "client_id": 23092,
+        "bill_amt": 377249.0,
+        "default_next_month": 0,
+        "rnk": 6
+      },
+      {
+        "education_name": "Other",
+        "client_id": 28160,
+        "bill_amt": 355310.0,
+        "default_next_month": 0,
+        "rnk": 7
+      },
+      {
+        "education_name": "Other",
+        "client_id": 26547,
+        "bill_amt": 355251.0,
+        "default_next_month": 0,
+        "rnk": 8
+      },
+      {
+        "education_name": "Other",
+        "client_id": 386,
+        "bill_amt": 338106.0,
+        "default_next_month": 0,
+        "rnk": 9
+      },
+      {
+        "education_name": "Other",
+        "client_id": 8663,
+        "bill_amt": 324469.0,
+        "default_next_month": 0,
+        "rnk": 10
+      },
+      {
+        "education_name": "University",
+        "client_id": 14554,
+        "bill_amt": 610723.0,
+        "default_next_month": 1,
+        "rnk": 1
+      },
+      {
+        "education_name": "University",
+        "client_id": 28625,
+        "bill_amt": 589654.0,
+        "default_next_month": 1,
+        "rnk": 2
+      },
+      {
+        "education_name": "University",
+        "client_id": 23759,
+        "bill_amt": 588000.0,
+        "default_next_month": 0,
+        "rnk": 3
+      },
+      {
+        "education_name": "University",
+        "client_id": 5925,
+        "bill_amt": 581775.0,
+        "default_next_month": 1,
+        "rnk": 4
+      },
+      {
+        "education_name": "University",
+        "client_id": 29042,
+        "bill_amt": 581319.0,
+        "default_next_month": 1,
+        "rnk": 5
+      },
+      {
+        "education_name": "University",
+        "client_id": 21382,
+        "bill_amt": 568532.0,
+        "default_next_month": 0,
+        "rnk": 6
+      },
+      {
+        "education_name": "University",
+        "client_id": 22851,
+        "bill_amt": 563892.0,
+        "default_next_month": 0,
+        "rnk": 7
+      },
+      {
+        "education_name": "University",
+        "client_id": 25818,
+        "bill_amt": 562326.0,
+        "default_next_month": 1,
+        "rnk": 8
+      },
+      {
+        "education_name": "University",
+        "client_id": 23378,
+        "bill_amt": 548551.0,
+        "default_next_month": 1,
+        "rnk": 9
+      },
+      {
+        "education_name": "University",
+        "client_id": 2250,
+        "bill_amt": 546741.0,
+        "default_next_month": 1,
+        "rnk": 10
+      }
+    ],
+    "monthly_portfolio": [
+      {
+        "month_key": 1,
+        "month_label": "Apr-2005",
+        "accounts": 29965,
+        "total_billed": 1166148273.0,
+        "total_paid": 156462188.0,
+        "collection_ratio": NaN,
+        "delinquency_rate": 0.1027
+      },
+      {
+        "month_key": 2,
+        "month_label": "May-2005",
+        "accounts": 29965,
+        "total_billed": 1209337490.0,
+        "total_paid": 143978740.0,
+        "collection_ratio": 0.1232,
+        "delinquency_rate": 0.099
+      },
+      {
+        "month_key": 3,
+        "month_label": "Jun-2005",
+        "accounts": 29965,
+        "total_billed": 1297883930.0,
+        "total_paid": 144779417.0,
+        "collection_ratio": 0.1196,
+        "delinquency_rate": 0.1171
+      },
+      {
+        "month_key": 4,
+        "month_label": "Jul-2005",
+        "accounts": 29965,
+        "total_billed": 1410390105.0,
+        "total_paid": 156767556.0,
+        "collection_ratio": 0.1207,
+        "delinquency_rate": 0.1406
+      },
+      {
+        "month_key": 5,
+        "month_label": "Aug-2005",
+        "accounts": 29965,
+        "total_billed": 1475367716.0,
+        "total_paid": 177632016.0,
+        "collection_ratio": 0.1259,
+        "delinquency_rate": 0.1481
+      },
+      {
+        "month_key": 6,
+        "month_label": "Sep-2005",
+        "accounts": 29965,
+        "total_billed": 1536695388.0,
+        "total_paid": 169904526.0,
+        "collection_ratio": 0.1151,
+        "delinquency_rate": 0.2268
+      }
+    ],
+    "integrity_checks": [
+      {
+        "check_name": "clients_without_6_statements",
+        "failures": 0
+      },
+      {
+        "check_name": "orphan_accounts",
+        "failures": 0
+      },
+      {
+        "check_name": "negative_payments",
+        "failures": 0
+      }
+    ]
+  },
+  "models": {
+    "Baseline (prior) [fair]": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.22125813449023862,
+      "brier": 0.1723029724121381,
+      "threshold": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": {
+        "tn": 4667,
+        "fp": 0,
+        "fn": 1326,
+        "tp": 0
+      },
+      "cv_pr_auc": NaN,
+      "ks": 0.0,
+      "val_pr_auc": 0.22125813449023862,
+      "best_params": {}
+    },
+    "Logistic Regression [fair]": {
+      "roc_auc": 0.7521290496057005,
+      "pr_auc": 0.5166153979529307,
+      "brier": 0.1406999341182529,
+      "threshold": 0.33139359637003996,
+      "precision": 0.5261136712749616,
+      "recall": 0.5165912518853696,
+      "f1": 0.5213089802130898,
+      "confusion_matrix": {
+        "tn": 4050,
+        "fp": 617,
+        "fn": 641,
+        "tp": 685
+      },
+      "cv_pr_auc": 0.5114137723559427,
+      "ks": 0.39742119260388964,
+      "val_pr_auc": 0.5219720010410477,
+      "best_params": {
+        "clf__C": 0.2537815508265665
+      }
+    },
+    "Random Forest [fair]": {
+      "roc_auc": 0.7761164280120909,
+      "pr_auc": 0.5587688229285415,
+      "brier": 0.13545252464047958,
+      "threshold": 0.27049437737197163,
+      "precision": 0.51209398756047,
+      "recall": 0.5588235294117647,
+      "f1": 0.5344392354850342,
+      "confusion_matrix": {
+        "tn": 3961,
+        "fp": 706,
+        "fn": 585,
+        "tp": 741
+      },
+      "cv_pr_auc": 0.5614345867407506,
+      "ks": 0.4253099568518215,
+      "val_pr_auc": 0.5670226713792142,
+      "best_params": {
+        "clf__max_depth": 8,
+        "clf__max_features": 0.5005575058716044,
+        "clf__min_samples_leaf": 28,
+        "clf__n_estimators": 330
+      }
+    },
+    "XGBoost [fair]": {
+      "roc_auc": 0.7791374630318908,
+      "pr_auc": 0.5641392119963288,
+      "brier": 0.13493666540129792,
+      "threshold": 0.26638394594192505,
+      "precision": 0.5055591890124265,
+      "recall": 0.5829562594268477,
+      "f1": 0.5415061295971979,
+      "confusion_matrix": {
+        "tn": 3911,
+        "fp": 756,
+        "fn": 553,
+        "tp": 773
+      },
+      "cv_pr_auc": 0.5631201073761848,
+      "ks": 0.42873618270963837,
+      "val_pr_auc": 0.5677172369122666,
+      "best_params": {
+        "clf__colsample_bytree": 0.9143687545759647,
+        "clf__learning_rate": 0.026276920623647244,
+        "clf__max_depth": 5,
+        "clf__min_child_weight": 13,
+        "clf__n_estimators": 240,
+        "clf__reg_lambda": 0.4805451778197033,
+        "clf__subsample": 0.6661067756252009
+      }
+    },
+    "XGBoost [full]": {
+      "roc_auc": 0.7797948982958878,
+      "pr_auc": 0.5653866744774723,
+      "brier": 0.13461852370146746,
+      "threshold": 0.2895587980747223,
+      "precision": 0.5236728837876614,
+      "recall": 0.55052790346908,
+      "f1": 0.5367647058823529,
+      "confusion_matrix": {
+        "tn": 4003,
+        "fp": 664,
+        "fn": 596,
+        "tp": 730
+      },
+      "cv_pr_auc": 0.5631091895676011,
+      "ks": 0.43234516862240935,
+      "val_pr_auc": 0.5717139882686545,
+      "best_params": {
+        "clf__colsample_bytree": 0.9609371175115584,
+        "clf__learning_rate": 0.012707942999213693,
+        "clf__max_depth": 5,
+        "clf__min_child_weight": 8,
+        "clf__n_estimators": 412,
+        "clf__reg_lambda": 0.784075894545735,
+        "clf__subsample": 0.7085396127095583
+      }
+    }
+  },
+  "final_model": "XGBoost [fair]",
+  "risk_tiers_test": [
+    {
+      "tier": "Low",
+      "clients": 2005,
+      "observed_default_rate": 0.07032418952618454,
+      "mean_predicted_pd": 0.06467080861330032,
+      "share_of_clients": 0.3345569831470048
+    },
+    {
+      "tier": "Medium",
+      "clients": 2646,
+      "observed_default_rate": 0.17724867724867724,
+      "mean_predicted_pd": 0.17306064069271088,
+      "share_of_clients": 0.44151510095110963
+    },
+    {
+      "tier": "High",
+      "clients": 647,
+      "observed_default_rate": 0.3848531684698609,
+      "mean_predicted_pd": 0.38660332560539246,
+      "share_of_clients": 0.10795928583347239
+    },
+    {
+      "tier": "Very High",
+      "clients": 695,
+      "observed_default_rate": 0.6719424460431654,
+      "mean_predicted_pd": 0.6803541779518127,
+      "share_of_clients": 0.11596863006841315
+    }
+  ],
+  "fairness": {
+    "sex": {
+      "groups": [
+        {
+          "group": "Female",
+          "clients": 3661,
+          "observed_default_rate": 0.20677410543567332,
+          "mean_predicted_pd": 0.21136346459388733,
+          "flag_rate": 0.23709369024856597,
+          "tpr": 0.5918097754293263,
+          "fpr": 0.1446280991735537
+        },
+        {
+          "group": "Male",
+          "clients": 2332,
+          "observed_default_rate": 0.2439965694682676,
+          "mean_predicted_pd": 0.23017163574695587,
+          "flag_rate": 0.2834476843910806,
+          "tpr": 0.5711775043936731,
+          "fpr": 0.1905842314237096
+        }
+      ],
+      "summary": {
+        "flag_rate_ratio": 0.836463669681779,
+        "tpr_gap": 0.020632271035653238,
+        "fpr_gap": 0.04595613225015588,
+        "calibration_gap": 0.013824933721311716
+      }
+    },
+    "age_band": {
+      "groups": [
+        {
+          "group": "21-29",
+          "clients": 1927,
+          "observed_default_rate": 0.2169174883238194,
+          "mean_predicted_pd": 0.23311211168766022,
+          "flag_rate": 0.28074727555786194,
+          "tpr": 0.6100478468899522,
+          "fpr": 0.1895294897282969
+        },
+        {
+          "group": "30-39",
+          "clients": 2208,
+          "observed_default_rate": 0.20833333333333334,
+          "mean_predicted_pd": 0.20310144126415253,
+          "flag_rate": 0.2296195652173913,
+          "tpr": 0.5543478260869565,
+          "fpr": 0.14416475972540047
+        },
+        {
+          "group": "40-49",
+          "clients": 1298,
+          "observed_default_rate": 0.23343605546995377,
+          "mean_predicted_pd": 0.21608565747737885,
+          "flag_rate": 0.2457627118644068,
+          "tpr": 0.5676567656765676,
+          "fpr": 0.14773869346733667
+        },
+        {
+          "group": "50-59",
+          "clients": 493,
+          "observed_default_rate": 0.24949290060851928,
+          "mean_predicted_pd": 0.2376004159450531,
+          "flag_rate": 0.281947261663286,
+          "tpr": 0.6097560975609756,
+          "fpr": 0.17297297297297298
+        },
+        {
+          "group": "60+",
+          "clients": 67,
+          "observed_default_rate": 0.3283582089552239,
+          "mean_predicted_pd": 0.22822053730487823,
+          "flag_rate": 0.34328358208955223,
+          "tpr": 0.7272727272727273,
+          "fpr": 0.15555555555555556
+        }
+      ],
+      "summary": {
+        "flag_rate_ratio": 0.6688917769376181,
+        "tpr_gap": 0.17292490118577075,
+        "fpr_gap": 0.045364730002896425,
+        "calibration_gap": 0.10013767165034565
+      }
+    },
+    "education": {
+      "groups": [
+        {
+          "group": "Graduate school",
+          "clients": 2090,
+          "observed_default_rate": 0.17942583732057416,
+          "mean_predicted_pd": 0.18774215877056122,
+          "flag_rate": 0.19808612440191387,
+          "tpr": 0.496,
+          "fpr": 0.13294460641399417
+        },
+        {
+          "group": "High school",
+          "clients": 1044,
+          "observed_default_rate": 0.26340996168582376,
+          "mean_predicted_pd": 0.2436557114124298,
+          "flag_rate": 0.30842911877394635,
+          "tpr": 0.6145454545454545,
+          "fpr": 0.19895968790637192
+        },
+        {
+          "group": "Other",
+          "clients": 90,
+          "observed_default_rate": 0.05555555555555555,
+          "mean_predicted_pd": 0.11119498312473297,
+          "flag_rate": 0.06666666666666667,
+          "tpr": 0.2,
+          "fpr": 0.058823529411764705
+        },
+        {
+          "group": "University",
+          "clients": 2769,
+          "observed_default_rate": 0.24232574936800289,
+          "mean_predicted_pd": 0.23611295223236084,
+          "flag_rate": 0.28421812928855184,
+          "tpr": 0.6214605067064084,
+          "fpr": 0.17635843660629172
+        }
+      ],
+      "summary": {
+        "flag_rate_ratio": 0.21614906832298136,
+        "tpr_gap": 0.4214605067064084,
+        "fpr_gap": 0.1401361584946072,
+        "calibration_gap": 0.05563942756917742
+      }
+    }
+  },
+  "shap_top_features": [
+    {
+      "feature": "pay_status_sep",
+      "mean_abs_shap": 0.3279688060283661
+    },
+    {
+      "feature": "max_delay",
+      "mean_abs_shap": 0.2943413555622101
+    },
+    {
+      "feature": "months_delayed",
+      "mean_abs_shap": 0.21001848578453064
+    },
+    {
+      "feature": "bill_amt_sep",
+      "mean_abs_shap": 0.14017821848392487
+    },
+    {
+      "feature": "limit_bal",
+      "mean_abs_shap": 0.09587366878986359
+    },
+    {
+      "feature": "pay_amt_jul",
+      "mean_abs_shap": 0.09044809639453888
+    },
+    {
+      "feature": "payment_ratio_avg",
+      "mean_abs_shap": 0.07748536765575409
+    },
+    {
+      "feature": "pay_amt_sep",
+      "mean_abs_shap": 0.07418319582939148
+    },
+    {
+      "feature": "pay_amt_aug",
+      "mean_abs_shap": 0.0733533427119255
+    },
+    {
+      "feature": "utilization_avg",
+      "mean_abs_shap": 0.0723797008395195
+    },
+    {
+      "feature": "utilization_latest",
+      "mean_abs_shap": 0.06385805457830429
+    },
+    {
+      "feature": "pay_amt_jun",
+      "mean_abs_shap": 0.05411095172166824
+    },
+    {
+      "feature": "bill_amt_may",
+      "mean_abs_shap": 0.05033453553915024
+    },
+    {
+      "feature": "bill_trend",
+      "mean_abs_shap": 0.04432329535484314
+    },
+    {
+      "feature": "pay_amt_apr",
+      "mean_abs_shap": 0.041115161031484604
+    }
+  ],
+  "runtime_seconds": 335.4
+}

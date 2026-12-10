@@ -1,0 +1,92 @@
+// CreditIQ DAX measures. Create a table named _Measures and paste each measure.
+// Relationships are documented in dashboards/powerbi/README.md.
+
+// ---------- Portfolio ----------
+Accounts = COUNTROWS ( fact_account )
+
+Defaults = CALCULATE ( COUNTROWS ( fact_account ), fact_account[default_next_month] = 1 )
+
+Default Rate = DIVIDE ( [Defaults], [Accounts] )
+
+Portfolio Default Rate =
+    CALCULATE ( [Default Rate], REMOVEFILTERS ( dim_client ), REMOVEFILTERS ( dim_education ),
+                REMOVEFILTERS ( dim_marriage ) )
+
+Default Rate vs Portfolio (pp) = ( [Default Rate] - [Portfolio Default Rate] ) * 100
+
+Total Credit Limit = SUM ( fact_account[limit_bal] )
+
+Limit Held by Defaulters % =
+    DIVIDE (
+        CALCULATE ( [Total Credit Limit], fact_account[default_next_month] = 1 ),
+        [Total Credit Limit]
+    )
+
+// ---------- Monthly behaviour (fact_statement, filtered by dim_month) ----------
+Total Billed = SUM ( fact_statement[bill_amt] )
+
+Total Paid = SUM ( fact_statement[pay_amt] )
+
+Delinquency Rate =
+    DIVIDE (
+        CALCULATE ( COUNTROWS ( fact_statement ), fact_statement[pay_status] > 0 ),
+        COUNTROWS ( fact_statement )
+    )
+
+// Payments in month m settle the statement of month m-1.
+Collection Ratio =
+VAR CurrentMonth = MAX ( dim_month[month_key] )
+VAR PriorPositiveBills =
+    CALCULATE (
+        SUM ( fact_statement[bill_amt] ),
+        fact_statement[bill_amt] > 0,
+        dim_month[month_key] = CurrentMonth - 1,
+        REMOVEFILTERS ( dim_month )
+    )
+RETURN
+    IF ( CurrentMonth > 1, DIVIDE ( [Total Paid], PriorPositiveBills ) )
+
+Delinquency Rate MoM (pp) =
+VAR CurrentMonth = MAX ( dim_month[month_key] )
+VAR Prior =
+    CALCULATE ( [Delinquency Rate], dim_month[month_key] = CurrentMonth - 1, REMOVEFILTERS ( dim_month ) )
+RETURN
+    IF ( CurrentMonth > 1, ( [Delinquency Rate] - Prior ) * 100 )
+
+Avg Utilization =
+    AVERAGEX (
+        fact_statement,
+        DIVIDE ( fact_statement[bill_amt], RELATED ( fact_account[limit_bal] ) )
+    )
+
+// ---------- Model scores (fact_score) ----------
+Avg Predicted PD = AVERAGE ( fact_score[predicted_pd] )
+
+Flagged Accounts = CALCULATE ( COUNTROWS ( fact_score ), fact_score[flagged] = 1 )
+
+Flag Rate = DIVIDE ( [Flagged Accounts], COUNTROWS ( fact_score ) )
+
+Expected Defaults = SUMX ( fact_score, fact_score[predicted_pd] )
+
+// Calibration check: values near 1 mean predicted and observed defaults agree.
+Observed / Expected = DIVIDE ( [Defaults], [Expected Defaults] )
+
+Tier Share =
+    DIVIDE (
+        COUNTROWS ( fact_score ),
+        CALCULATE ( COUNTROWS ( fact_score ), REMOVEFILTERS ( fact_score[risk_tier] ) )
+    )
+
+// ---------- Formatting helpers ----------
+Default Rate Colour =
+    SWITCH (
+        TRUE (),
+        [Default Rate] >= 0.40, "#A23B3B",
+        [Default Rate] >= 0.25, "#C0632B",
+        [Default Rate] >= 0.15, "#B8892B",
+        "#2F6B4F"
+    )
+
+Selected Segment Title =
+    "Default rate: " & FORMAT ( [Default Rate], "0.0%" ) & " (" &
+    FORMAT ( [Default Rate vs Portfolio (pp)], "+0.0;-0.0" ) & " pp vs portfolio)"

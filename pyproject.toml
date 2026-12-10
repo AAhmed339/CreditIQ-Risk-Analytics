@@ -1,0 +1,30 @@
+[project]
+name = "creditiq"
+version = "1.0.0"
+description = "Credit default risk analytics: SQL star schema, statistical testing, ML model comparison, SHAP and fairness review."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ahmed Mesfer Aljabri" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "N"]
+ignore = ["S101", "N803", "N806", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "N"]
+"notebooks/*" = ["E402", "E501", "E702"]
+# Long lines here are inline CSS and markdown tables.
+"app/streamlit_app.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
