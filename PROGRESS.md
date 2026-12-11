@@ -1,43 +1,39 @@
 # Progress log: five-project portfolio
 
-Last updated: 2026-12-10. Each project lives in its own repository; this file is copied into each one.
+Last updated: 2026-12-11. A copy of this file is placed in every project repository.
 
 ## Blockers needing the owner
 
 | Blocker | Status | What is needed |
 |---|---|---|
-| Creating repositories on GitHub | Refused: `403 Resource not accessible by integration`; the session may only create **private** repos | Grant the Claude GitHub App **Administration: Read and write** on all repositories (claude.ai/connect-github) and start a new session, **or** create the five empty repos manually |
-| Public visibility | The session can only create private repos | Switch each repo to Public in Settings → Danger Zone |
-| Live demo | Needs the owner's Streamlit Community Cloud login | Deploy `app/streamlit_app.py` from share.streamlit.io (free), then add the URL to the README |
-| Power BI `.pbix` | Power BI Desktop not available (Windows only) | Rebuild from `dashboards/powerbi/` (kit provided) |
+| Creating repositories on GitHub | Refused: `403 Resource not accessible by integration`; the session can only create **private** repos | Grant the Claude GitHub App **Administration: Read and write** (claude.ai/connect-github) and start a new session, **or** create the five empty repos manually |
+| Public visibility | The session cannot create public repos | Switch each repo to Public in Settings → Danger Zone |
+| Live demos | Need the owner's Streamlit Community Cloud login | Deploy each `app/streamlit_app.py` from share.streamlit.io (free) |
+| Power BI `.pbix` | Power BI Desktop is not available (Windows only) | Rebuild from each `dashboards/powerbi/` kit |
 
 ## Status
 
-| # | Project | Status | Pushed to GitHub |
-|---|---|---|---|
-| 1 | CreditIQ-Risk-Analytics | **Complete and tested locally** (pipeline, SQL, stats, 4 models, SHAP, fairness, app, notebook, docs, 36 tests passing) | No (blocked, see above) |
-| 2 | GameScope-Analytics | Not started | – |
-| 3 | ArabicDoc-AI | Not started | – |
-| 4 | Saudi-Job-Insights | Not started | – |
-| 5 | Smart-Maintenance-AI | Not started | – |
+| # | Project | Status | Tests | Pushed |
+|---|---|---|---|---|
+| 1 | CreditIQ-Risk-Analytics | Complete, tested locally | 36 passed | No (blocked) |
+| 2 | GameScope-Analytics | Complete, tested locally | 22 passed | No (blocked) |
+| 3 | ArabicDoc-AI | Not started | – | – |
+| 4 | Saudi-Job-Insights | Not started | – | – |
+| 5 | Smart-Maintenance-AI | Not started | – | – |
 
-## Project 1: CreditIQ checklist
+## Project 2: GameScope checklist
 
-- [x] Data: UCI dataset downloaded (30,000 rows; 29,965 after cleaning), CC BY 4.0, data dictionary, quality report
-- [x] SQL: star schema, views, 10 named analytical queries, integrity checks
-- [x] Statistics: chi-square/Cramér's V, Mann-Whitney, two-proportion z with CI, Wilson CIs, Spearman
-- [x] Models: baseline, LR, RF, XGBoost; 5-fold CV random search; threshold on validation; test reported once
-- [x] SHAP global + per applicant; fairness audit; with/without protected attributes
-- [x] Streamlit app (AR/EN, RTL, mobile-checked); screenshots in `assets/screenshots/`
-- [x] Power BI kit (DAX, M, model, page design); no PBIX (stated)
-- [x] Executed notebook with error analysis
-- [x] README (EN/AR), Arabic learning guide + interview Q&A, career content
-- [x] Tests: 36 passing; ruff clean; GitHub Actions workflow written (runs once pushed)
-- [ ] Push to GitHub (blocked)
-- [ ] Deploy to Streamlit Community Cloud (needs owner login)
+- [x] Data: 124,146 Steam games (HF, MIT) → 122,940 cleaned; data dictionary, quality table
+- [x] SQL star schema with bridge tables, 10 named queries, integrity checks
+- [x] Statistics: Kruskal-Wallis, Mann-Whitney, Spearman, chi-square, Wilson CIs
+- [x] Segmentation: K-Means k=5 (silhouette 0.22); genre-PCA variant tested and rejected (0.11); PCA projection
+- [x] Success model: temporal split 2014–21 / 2022 / 2023; 5 models; leakage-check strict model
+- [x] Streamlit app (dark theme, AR/EN, 6 views), screenshots, mobile check
+- [x] Notebook with error analysis; README EN/AR; Arabic guide + interview Q&A; career content
+- [x] Discount analysis: not possible (no price history in the data); documented
+- [ ] Push / deploy (blocked)
 
 ## Resume point
 
-Next action: once the repos exist, push `CreditIQ-Risk-Analytics` (local commit ready), then start project 2
-(GameScope). Data hosts allowed in the environment: archive.ics.uci.edu, huggingface.co, open.data.gov.sa,
-www.stats.gov.sa.
+Next: project 3, ArabicDoc-AI. Allowed data and model hosts: archive.ics.uci.edu, huggingface.co,
+us.aws.cdn.hf.co, cdn-lfs.hf.co, cas-bridge.xethub.hf.co, open.data.gov.sa, www.stats.gov.sa.
