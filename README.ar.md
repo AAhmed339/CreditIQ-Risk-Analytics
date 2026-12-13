@@ -15,6 +15,16 @@
 - مراجعة للعدالة.
 - لوحة معلومات Streamlit ثنائية اللغة مع أداة تعليمية لتقدير المخاطر.
 
+<!-- media:start -->
+**التوثيق:** [English](README.md) · العربية
+
+![عرض توضيحي للتطبيق](assets/demo/creditiq-demo.gif)
+
+فيديو العرض الكامل بدقة 1080p (‏MP4): [assets/demo/creditiq-demo.mp4](assets/demo/creditiq-demo.mp4)
+
+**التطبيق المباشر:** لم يُنشر بعد. ملفات النشر على Streamlit Community Cloud جاهزة (انظر قسم النشر).
+<!-- media:end -->
+
 ## مشكلة الأعمال
 
 تحتاج جهة إصدار البطاقات إلى معرفة الحسابات المرجح تعثرها في الشهر التالي، لترتيب أولويات التحصيل وقرارات الحدود الائتمانية. هناك شرطان:
@@ -46,6 +56,33 @@
 - **إيقاف زيادة الحد:** عند وجود شهرين متأخرين أو أكثر خلال ستة أشهر.
 - **إضافة بيانات الدخل أو السجل الائتماني قبل أي استخدام فعلي.**
 
+<!-- gallery:start -->
+## صور التطبيق
+
+صور حقيقية من التطبيق بعرض 1920 بكسل، مأخوذة بأداة Playwright.
+
+### الواجهة العربية
+
+<table>
+<tr><td width="50%"><img src="assets/screenshots/ar/01_portfolio.png" alt="نظرة على المحفظة: معدل التعثر والتعرض وفئات المخاطر"><br><sub>نظرة على المحفظة: معدل التعثر والتعرض وفئات المخاطر</sub></td><td width="50%"><img src="assets/screenshots/ar/01_portfolio_filtered.png" alt="المحفظة بعد التصفية من الشريط الجانبي"><br><sub>المحفظة بعد التصفية من الشريط الجانبي</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/02_risk_drivers.png" alt="محركات المخاطر: سجل السداد وأهمية SHAP"><br><sub>محركات المخاطر: سجل السداد وأهمية SHAP</sub></td><td width="50%"><img src="assets/screenshots/ar/03_model_performance.png" alt="أداء النموذج: ROC وPR والمعايرة والمقارنة"><br><sub>أداء النموذج: ROC وPR والمعايرة والمقارنة</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/04_fairness.png" alt="مراجعة العدالة حسب الجنس والتعليم والعمر"><br><sub>مراجعة العدالة حسب الجنس والتعليم والعمر</sub></td><td width="50%"><img src="assets/screenshots/ar/05_risk_scorer.png" alt="حاسبة مخاطر المتقدم"><br><sub>حاسبة مخاطر المتقدم</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/05_risk_scorer_late_payer.png" alt="تقييم نموذج العميل المتأخر في السداد"><br><sub>تقييم نموذج العميل المتأخر في السداد</sub></td><td width="50%"><img src="assets/screenshots/ar/06_about.png" alt="عن البيانات والمنهجية"><br><sub>عن البيانات والمنهجية</sub></td></tr>
+</table>
+
+### الواجهة الإنجليزية
+
+<table>
+<tr><td width="50%"><img src="assets/screenshots/en/01_portfolio.png" alt="نظرة على المحفظة: معدل التعثر والتعرض وفئات المخاطر"><br><sub>نظرة على المحفظة: معدل التعثر والتعرض وفئات المخاطر</sub></td><td width="50%"><img src="assets/screenshots/en/01_portfolio_filtered.png" alt="المحفظة بعد التصفية من الشريط الجانبي"><br><sub>المحفظة بعد التصفية من الشريط الجانبي</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/02_risk_drivers.png" alt="محركات المخاطر: سجل السداد وأهمية SHAP"><br><sub>محركات المخاطر: سجل السداد وأهمية SHAP</sub></td><td width="50%"><img src="assets/screenshots/en/03_model_performance.png" alt="أداء النموذج: ROC وPR والمعايرة والمقارنة"><br><sub>أداء النموذج: ROC وPR والمعايرة والمقارنة</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/04_fairness.png" alt="مراجعة العدالة حسب الجنس والتعليم والعمر"><br><sub>مراجعة العدالة حسب الجنس والتعليم والعمر</sub></td><td width="50%"><img src="assets/screenshots/en/05_risk_scorer.png" alt="حاسبة مخاطر المتقدم"><br><sub>حاسبة مخاطر المتقدم</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/05_risk_scorer_late_payer.png" alt="تقييم نموذج العميل المتأخر في السداد"><br><sub>تقييم نموذج العميل المتأخر في السداد</sub></td><td width="50%"><img src="assets/screenshots/en/06_about.png" alt="عن البيانات والمنهجية"><br><sub>عن البيانات والمنهجية</sub></td></tr>
+</table>
+
+<p><img src="assets/screenshots/ar/mobile_home.png" width="260" alt="الجوال"><br><sub>العرض على الجوال</sub></p>
+
+<!-- gallery:end -->
+
 ## التشغيل
 
 ```bash
@@ -56,6 +93,12 @@ pytest
 ```
 
 لشرح المشروع بالتفصيل وأسئلة المقابلات راجع [docs/GUIDE_AR.md](docs/GUIDE_AR.md).
+
+## النشر
+
+التطبيق مصمم ليعمل على Streamlit Community Cloud مجانًا:
+- الملف الرئيسي `app/streamlit_app.py`، وإصدار Python ‏3.12.
+- النموذج والبيانات المنظفة موجودة في المستودع، فيعمل التطبيق دون تشغيل خط المعالجة.
 
 ## القيود
 
@@ -72,3 +115,4 @@ pytest
 **أحمد مسفر الجابري**: محلل بيانات · ذكاء أعمال · ذكاء اصطناعي
 
 </div>
+

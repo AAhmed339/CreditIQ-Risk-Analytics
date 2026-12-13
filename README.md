@@ -1,14 +1,22 @@
 # CreditIQ: Credit Risk Analytics
 
 [![CI](https://github.com/AAhmed339/CreditIQ-Risk-Analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/AAhmed339/CreditIQ-Risk-Analytics/actions/workflows/ci.yml)
-· [العربية](README.ar.md) · Live demo: see [Deployment](#deployment)
+· [العربية](README.ar.md)
 
 Probability-of-default modelling and portfolio analytics for 30,000 credit card accounts (UCI, Taiwan 2005).
 The project covers the full path from raw file to decision support: data validation, a SQL star schema,
 statistical testing, a comparison of four models, SHAP explanations, a fairness review, and a bilingual
 Streamlit dashboard with an educational risk scorer.
 
-![Dashboard](assets/screenshots/dashboard_portfolio_en.png)
+<!-- media:start -->
+**Documentation:** English · [العربية](README.ar.md)
+
+![Demo of the app](assets/demo/creditiq-demo.gif)
+
+Full 1080p walkthrough (MP4): [assets/demo/creditiq-demo.mp4](assets/demo/creditiq-demo.mp4)
+
+**Live app:** not deployed yet. The Streamlit Community Cloud setup is in this repo (see Deployment).
+<!-- media:end -->
 
 ## Business problem
 
@@ -170,13 +178,36 @@ would need legal review. That decision is left explicit rather than hidden.
 
 Sidebar filters (education, age band, sex) apply to the Portfolio and Risk drivers tabs.
 
-| | |
-|---|---|
-| ![Risk scorer](assets/screenshots/risk_scorer_ar.png) | ![Model tab](assets/screenshots/model_performance_en.png) |
-
 Power BI: see [dashboards/powerbi/README.md](dashboards/powerbi/README.md). It contains the data model,
 DAX measures, Power Query and page designs. No `.pbix` is included, because Power BI Desktop was not
 available to build and verify one.
+
+<!-- gallery:start -->
+## Screenshots
+
+Real captures of the running app at 1920 px width, taken with Playwright.
+
+### English interface
+
+<table>
+<tr><td width="50%"><img src="assets/screenshots/en/01_portfolio.png" alt="Portfolio overview: default rate, exposure and risk tiers"><br><sub>Portfolio overview: default rate, exposure and risk tiers</sub></td><td width="50%"><img src="assets/screenshots/en/01_portfolio_filtered.png" alt="Portfolio filtered from the sidebar"><br><sub>Portfolio filtered from the sidebar</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/02_risk_drivers.png" alt="Risk drivers: repayment history and SHAP importance"><br><sub>Risk drivers: repayment history and SHAP importance</sub></td><td width="50%"><img src="assets/screenshots/en/03_model_performance.png" alt="Model performance: ROC/PR, calibration, model comparison"><br><sub>Model performance: ROC/PR, calibration, model comparison</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/04_fairness.png" alt="Fairness review by sex, education and age"><br><sub>Fairness review by sex, education and age</sub></td><td width="50%"><img src="assets/screenshots/en/05_risk_scorer.png" alt="Applicant risk scorer"><br><sub>Applicant risk scorer</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/en/05_risk_scorer_late_payer.png" alt="Scoring the 'late payer' preset"><br><sub>Scoring the 'late payer' preset</sub></td><td width="50%"><img src="assets/screenshots/en/06_about.png" alt="About the data and method"><br><sub>About the data and method</sub></td></tr>
+</table>
+
+### Arabic interface (RTL)
+
+<table>
+<tr><td width="50%"><img src="assets/screenshots/ar/01_portfolio.png" alt="Portfolio overview: default rate, exposure and risk tiers"><br><sub>Portfolio overview: default rate, exposure and risk tiers</sub></td><td width="50%"><img src="assets/screenshots/ar/01_portfolio_filtered.png" alt="Portfolio filtered from the sidebar"><br><sub>Portfolio filtered from the sidebar</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/02_risk_drivers.png" alt="Risk drivers: repayment history and SHAP importance"><br><sub>Risk drivers: repayment history and SHAP importance</sub></td><td width="50%"><img src="assets/screenshots/ar/03_model_performance.png" alt="Model performance: ROC/PR, calibration, model comparison"><br><sub>Model performance: ROC/PR, calibration, model comparison</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/04_fairness.png" alt="Fairness review by sex, education and age"><br><sub>Fairness review by sex, education and age</sub></td><td width="50%"><img src="assets/screenshots/ar/05_risk_scorer.png" alt="Applicant risk scorer"><br><sub>Applicant risk scorer</sub></td></tr>
+<tr><td width="50%"><img src="assets/screenshots/ar/05_risk_scorer_late_payer.png" alt="Scoring the 'late payer' preset"><br><sub>Scoring the 'late payer' preset</sub></td><td width="50%"><img src="assets/screenshots/ar/06_about.png" alt="About the data and method"><br><sub>About the data and method</sub></td></tr>
+</table>
+
+<p><img src="assets/screenshots/ar/mobile_home.png" width="260" alt="Mobile"><br><sub>Mobile view (Arabic)</sub></p>
+
+<!-- gallery:end -->
 
 ## Installation and usage
 
@@ -219,7 +250,7 @@ the integration tests.
 
 The app is designed for Streamlit Community Cloud (free tier). Deploy it from share.streamlit.io with
 entry point `app/streamlit_app.py` and Python 3.12. The free tier sleeps after inactivity, so the first
-load can take about 30 seconds. The live link will be added here once deployed.
+load can take about 30 seconds. The model (`models/pd_model.joblib`) and the cleaned data (`data/processed/credit_clean.csv.gz`) are committed, so the app starts without running the pipeline. No secrets are needed.
 
 ## Project structure
 
@@ -264,3 +295,4 @@ Code: MIT. Data: CC BY 4.0, © the dataset authors (see [data/README.md](data/RE
 **Ahmed Mesfer Aljabri**: Data Analyst · Business Intelligence · Artificial Intelligence
 M.Sc. Artificial Intelligence · B.Sc. Computer Science · PMP®
 [GitHub](https://github.com/AAhmed339) · [Portfolio](https://aahmed339.github.io)
+
