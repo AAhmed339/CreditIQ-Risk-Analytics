@@ -15,7 +15,7 @@ Streamlit dashboard with an educational risk scorer.
 
 Full 1080p walkthrough (MP4): [assets/demo/creditiq-demo.mp4](assets/demo/creditiq-demo.mp4)
 
-**Live app:** not deployed yet. The Streamlit Community Cloud setup is in this repo (see Deployment).
+**Live app:** [creditiq-risk-analytics.streamlit.app](https://creditiq-risk-analytics.streamlit.app) (Streamlit Community Cloud, no sign-in needed). The free tier sleeps after a period without visits; the first load then takes up to a minute.
 <!-- media:end -->
 
 ## Business problem
