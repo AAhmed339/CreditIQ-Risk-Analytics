@@ -67,3 +67,6 @@ def test_app_renders_and_scores(lang):
     at.button[-1].click().run()  # form submit on the scorer tab
     assert not at.exception
     assert any("%" in m.value for m in at.metric)
+    from i18n import STRINGS
+
+    assert any(STRINGS[lang]["reasons_title"] in m.value for m in at.markdown)

@@ -20,7 +20,7 @@ jobs:
       - name: Lint
         run: ruff check .
       - name: Unit tests (no trained model needed)
-        run: pytest tests/test_data.py tests/test_features.py tests/test_sql.py tests/test_modeling.py
+        run: pytest tests/test_data.py tests/test_features.py tests/test_sql.py tests/test_modeling.py tests/test_monitoring.py
       - name: Reproduce pipeline (reduced search) and run integration tests
         run: |
           python scripts/run_pipeline.py --fast
