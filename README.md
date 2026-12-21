@@ -5,8 +5,8 @@
 
 Probability-of-default modelling and portfolio analytics for 30,000 credit card accounts (UCI, Taiwan 2005).
 The project covers the full path from raw file to decision support: data validation, a SQL star schema,
-statistical testing, a comparison of four models, SHAP explanations, a fairness review, and a bilingual
-Streamlit dashboard with an educational risk scorer.
+statistical testing, a comparison of four models, SHAP explanations with plain-language reason codes, a fairness
+review, population stability monitoring (PSI), and a bilingual Streamlit dashboard with an educational risk scorer.
 
 <!-- media:start -->
 **Documentation:** English · [العربية](README.ar.md)
@@ -105,6 +105,7 @@ flowchart LR
     E --> G[modeling.py<br/>pipelines, CV tuning,<br/>threshold, tiers]
     G --> H[explain.py SHAP<br/>fairness.py]
     G --> I[(models/pd_model.joblib)]
+    I --> P[monitoring.py<br/>PSI stability report]
     D & F & H --> J[reports/metrics.json<br/>reports/figures]
     I & J --> K[Streamlit app]
     C --> L[export_powerbi.py] --> M[Power BI kit]
@@ -117,7 +118,8 @@ flowchart LR
 | Features | `features.py` | Utilisation, payment ratio, delay counts, balance trend; leakage-free by construction |
 | Statistics | `stats.py` | Chi-square + Cramér's V, Mann-Whitney + rank-biserial, two-proportion z with CI, Wilson intervals |
 | Modelling | `modeling.py` | Stratified 60/20/20 split, sklearn pipelines, randomised 5-fold CV search, threshold selection, risk tiers |
-| Explainability | `explain.py`, `fairness.py` | TreeSHAP global and per-applicant, group TPR/FPR/flag-rate/calibration gaps |
+| Explainability | `explain.py`, `reasons.py`, `fairness.py` | TreeSHAP global and per-applicant, bilingual reason codes, group TPR/FPR/flag-rate/calibration gaps |
+| Monitoring | `monitoring.py`, `scripts/stability_report.py` | Population Stability Index for the score and key features against the training sample |
 | Serving | `scoring.py`, `app/` | Input validation, scoring, bilingual dashboard |
 
 ## Methodology
@@ -163,6 +165,25 @@ differences in repayment history, and partly small groups: the oldest age band a
 group are small in the test set. `education` is still a model input, and in many jurisdictions its use
 would need legal review. That decision is left explicit rather than hidden.
 
+## Stability monitoring
+
+Before a score is trusted on a new batch of accounts, `scripts/stability_report.py` compares the predicted PD and
+the key behavioural features with the training sample using the Population Stability Index (PSI).
+
+| PSI | Reading |
+|---|---|
+| < 0.10 | Stable |
+| 0.10–0.25 | Moderate shift, review before use |
+| ≥ 0.25 | Significant shift, revalidate the model |
+
+Baseline (training vs test split): score PSI 0.0008, worst feature 0.0025, all stable, as expected from a random
+split. The output is in [reports/stability.json](reports/stability.json).
+
+```bash
+python scripts/stability_report.py                    # baseline
+python scripts/stability_report.py --current new.csv  # a new batch in the cleaned schema
+```
+
 ## Dashboard
 
 `app/streamlit_app.py` has six tabs, all with Arabic (RTL) and English (LTR) support:
@@ -173,7 +194,7 @@ would need legal review. That decision is left explicit rather than hidden.
 | Risk drivers | Default rate by repayment status, utilisation and delay count; statistical test table |
 | Model performance | Model comparison, risk tiers (predicted vs observed), SHAP importance, ROC/PR curves |
 | Fairness | Group metrics and the accuracy cost of excluding protected attributes |
-| Risk scorer | Editable six-month history, PD, tier and per-applicant SHAP drivers, with input validation |
+| Risk scorer | Editable six-month history, PD, tier, the main reasons for the estimate in plain language, and per-applicant SHAP drivers, with input validation |
 | Method & data | Source, licence, quality summary |
 
 Sidebar filters (education, age band, sex) apply to the Portfolio and Risk drivers tabs.
@@ -221,6 +242,7 @@ pip install -r requirements-dev.txt
 
 python scripts/run_pipeline.py          # ~6 min on 4 cores: download, SQL, stats, training, figures
 streamlit run app/streamlit_app.py      # dashboard at http://localhost:8501
+python scripts/stability_report.py      # optional: PSI stability report
 python scripts/export_powerbi.py        # optional: CSVs for Power BI
 sqlite3 data/processed/creditiq.db < sql/03_analysis.sql   # optional: run the SQL directly
 ```
@@ -231,7 +253,7 @@ the pipeline.
 ## Testing
 
 ```bash
-pytest                 # 36 tests
+pytest                 # 54 tests
 ruff check .
 ```
 
@@ -241,6 +263,8 @@ ruff check .
 | `test_features.py` | Hand-computed feature values, zero-division safety, protected-attribute exclusion |
 | `test_sql.py` | Every named query runs, integrity checks, SQL KPIs equal pandas, constraint enforcement |
 | `test_modeling.py` | Tier boundaries, metric correctness, Wilson CI against reference, fairness metrics |
+| `test_monitoring.py` | PSI against a hand calculation, edge cases, stability report on the committed model |
+| `test_reasons.py` | Labels for every model feature in both languages, value formatting, reason ordering |
 | `test_scoring_and_app.py` | Risk ordering of profiles, invalid-input rejection, end-to-end Streamlit run in both languages |
 
 CI (GitHub Actions) lints, runs the unit tests, reproduces the pipeline with a reduced search, then runs
@@ -248,9 +272,9 @@ the integration tests.
 
 ## Deployment
 
-The app is designed for Streamlit Community Cloud (free tier). Deploy it from share.streamlit.io with
-entry point `app/streamlit_app.py` and Python 3.12. The free tier sleeps after inactivity, so the first
-load can take about 30 seconds. The model (`models/pd_model.joblib`) and the cleaned data (`data/processed/credit_clean.csv.gz`) are committed, so the app starts without running the pipeline. No secrets are needed.
+The app runs on Streamlit Community Cloud (free tier) with entry point `app/streamlit_app.py`. The free tier
+sleeps after inactivity, so the first load can take up to a minute. The `cloud-install` workflow checks that the
+dependencies install on the Python versions the platform uses. The model (`models/pd_model.joblib`) and the cleaned data (`data/processed/credit_clean.csv.gz`) are committed, so the app starts without running the pipeline. No secrets are needed.
 
 ## Project structure
 
@@ -259,11 +283,11 @@ load can take about 30 seconds. The model (`models/pd_model.joblib`) and the cle
 ├── assets/screenshots/  Screenshots of the running app
 ├── dashboards/powerbi/  Power BI build kit (DAX, M, model, page design)
 ├── data/                README + cleaned data (raw is downloaded)
-├── docs/                Arabic learning guide, career content
+├── docs/                Arabic learning guide
 ├── models/              Trained pipeline + threshold (joblib)
 ├── notebooks/           Executed walkthrough with error analysis
-├── reports/             metrics.json, figures
-├── scripts/             run_pipeline.py, export_powerbi.py
+├── reports/             metrics.json, stability.json, figures
+├── scripts/             run_pipeline.py, stability_report.py, export_powerbi.py
 ├── sql/                 Schema, views, analytical queries
 ├── src/creditiq/        Package
 └── tests/
@@ -279,10 +303,9 @@ load can take about 30 seconds. The model (`models/pd_model.joblib`) and the cle
 
 ## Future improvements
 
-- Out-of-time validation on a dataset with several outcome periods, and a PSI drift monitor
+- Out-of-time validation on a dataset with several outcome periods, with the PSI report run on every batch
 - Cost-sensitive threshold using loss-given-default and collection cost assumptions
 - Monotonic constraints in XGBoost for regulatory explainability
-- A reason-code mapping from SHAP values to adverse-action notices
 
 ## Disclaimer
 
@@ -292,7 +315,7 @@ The risk scorer is an educational demonstration. It must not be used for real cr
 
 Code: MIT. Data: CC BY 4.0, © the dataset authors (see [data/README.md](data/README.md)).
 
-**Ahmed Mesfer Aljabri**: Data Analyst · Business Intelligence · Artificial Intelligence
+**Ahmed Aljabri**: Data Analytics | Business Intelligence | Artificial Intelligence
 M.Sc. Artificial Intelligence · B.Sc. Computer Science · PMP®
 [GitHub](https://github.com/AAhmed339) · [Portfolio](https://aahmed339.github.io)
 

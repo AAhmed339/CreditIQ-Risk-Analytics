@@ -1,0 +1,58 @@
+{
+  "reference": "training split (17,979 accounts)",
+  "current": "test split (5,993 accounts)",
+  "score_psi": 0.0008,
+  "score_status": "stable",
+  "features": [
+    {
+      "feature": "utilization_avg",
+      "psi": 0.0025,
+      "status": "stable"
+    },
+    {
+      "feature": "bill_trend",
+      "psi": 0.0022,
+      "status": "stable"
+    },
+    {
+      "feature": "payment_ratio_avg",
+      "psi": 0.0022,
+      "status": "stable"
+    },
+    {
+      "feature": "limit_bal",
+      "psi": 0.0016,
+      "status": "stable"
+    },
+    {
+      "feature": "utilization_latest",
+      "psi": 0.0014,
+      "status": "stable"
+    },
+    {
+      "feature": "pay_status_sep",
+      "psi": 0.0006,
+      "status": "stable"
+    },
+    {
+      "feature": "zero_payment_months",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "feature": "max_delay",
+      "psi": 0.0,
+      "status": "stable"
+    },
+    {
+      "feature": "months_delayed",
+      "psi": 0.0,
+      "status": "stable"
+    }
+  ],
+  "thresholds": {
+    "stable": "< 0.10",
+    "moderate shift": "0.10-0.25",
+    "significant shift": ">= 0.25"
+  }
+}

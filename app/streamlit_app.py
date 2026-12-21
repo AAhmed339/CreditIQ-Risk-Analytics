@@ -5,6 +5,7 @@ Run locally:  streamlit run app/streamlit_app.py
 
 from __future__ import annotations
 
+import html
 import json
 import sys
 from pathlib import Path
@@ -23,6 +24,7 @@ from presets import PRESETS  # noqa: E402
 
 from creditiq.config import PATHS, TARGET  # noqa: E402
 from creditiq.features import engineer  # noqa: E402
+from creditiq.reasons import feature_label, reason_codes  # noqa: E402
 from creditiq.scoring import Applicant, InvalidApplicantError, load_model, score  # noqa: E402
 
 NAVY, GOLD, SLATE, RED, SAND = "#0B1F3A", "#B8892B", "#5B6B82", "#A23B3B", "#F4F1EA"
@@ -68,6 +70,8 @@ def inject_css(rtl: bool) -> None:
         }}
         div[data-testid="stMetricLabel"] p {{ color: {SLATE}; font-size: .82rem; }}
         .ciq-note {{ color: {SLATE}; font-size: .85rem; }}
+        .ciq-reasons {{ margin: .25rem 0 1rem; padding-inline-start: 1.4rem; }}
+        .ciq-reasons li {{ margin-bottom: .2rem; }}
         .ciq-warn {{ border-inline-start: 4px solid {GOLD}; background: #FBF6EA; padding: .6rem .9rem;
                     color: #4A3B12; font-size: .88rem; margin-bottom: 1rem; }}
         .ciq-tier {{ display: inline-block; padding: .3rem .8rem; border-radius: 3px; color: white; font-weight: 600; }}
@@ -288,7 +292,14 @@ def scorer_tab(t: dict, lang: str) -> None:
                   f"{TIER_LABELS[lang][result['tier']]}</span>", unsafe_allow_html=True)
     c[2].metric(t["flag"], t["yes"] if result["flagged"] else t["no"], f"{t['threshold']} {result['threshold']:.0%}",
                 delta_color="off")
-    drivers = result["drivers"]
+    drivers = result["drivers"].assign(feature=lambda d: d["feature"].map(lambda f: feature_label(f, lang)))
+    reasons = reason_codes(result["drivers"], lang)
+    st.markdown(f"**{t['reasons_title']}**")
+    if reasons:
+        items = "".join(f"<li>{html.escape(r)}</li>" for r in reasons)
+        st.markdown(f"<ol class='ciq-reasons'>{items}</ol>", unsafe_allow_html=True)
+    else:
+        st.success(t["reasons_none"])
     fig = px.bar(drivers.iloc[::-1], x="shap_log_odds", y="feature", orientation="h", title=t["drivers"],
                  labels={"shap_log_odds": "SHAP (log-odds)", "feature": ""},
                  color=drivers.iloc[::-1]["shap_log_odds"] > 0,
